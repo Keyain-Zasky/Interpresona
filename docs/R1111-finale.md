@@ -22,6 +22,20 @@ Grazie per aver scaricato la traduzione. Se trovi un errore, indica la build
 del gioco, l’area o la missione e allega uno screenshot quando possibile.
 [Segnala un problema](https://ffxiv.paolozzi.me/support)
 
+## Checklist per ogni aggiornamento pubblico
+
+1. Definire versione pubblica, data di rilascio, build del gioco verificata e
+   modifiche da comunicare.
+2. Aggiornare la **Guida alla Traduzione in gioco** prima di generare il
+   pacchetto. Mostrare la versione pubblica e la data corrette, aggiornare
+   le informazioni cambiate e controllare che il pulsante apra il sito del
+   progetto. Verificare testo, spaziatura e pulsanti in gioco.
+3. Allineare README pubblico, README nello ZIP, note GitHub e pagine Home,
+   Installer, Guida e Stato. Indicare la stessa versione, compatibilità e
+   istruzioni di ripristino. Aggiornare l'avanzamento con i dati verificati.
+4. Controllare che il pacchetto pubblicato includa la Guida aggiornata e che
+   gli ZIP scaricati dal sito e da GitHub abbiano lo stesso SHA-256.
+
 ## Verifiche prima della promozione
 
 - La numerazione pubblica parte da `v1.0`. Usare `v1.0.1` per le
