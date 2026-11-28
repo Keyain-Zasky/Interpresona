@@ -362,7 +362,7 @@ def main():
     if args.base is None:
         if not args.game_root or not args.castbar_axis or not args.level_glyph:
             parser.error("A full release requires --game-root, --castbar-axis and --level-glyph")
-        expected_sha = "2f62f9aa15843d2a021c75e67dbb10327592b64fd4f78dd7593062c6ae873313"
+        expected_sha = "64d27b478c01c7185dbf42f6767963ae12f468217641535e6b7194e8f592f928"
         if digest(args.candidate) != expected_sha:
             raise RuntimeError("R1111 release checksum mismatch")
     live = ((args.game_root / "game" / "sqpack" / "ffxiv") if args.game_root
