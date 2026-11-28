@@ -104,3 +104,5 @@ La 2.0 è una release di consolidamento e test. `Addon` e `Lobby` sono stati ver
 ## Licenza
 
 Il progetto è distribuito con licenza MIT. Vedere [LICENSE](LICENSE).
+
+Per le note della candidata pubblica consulta [R1111](docs/R1111.md).
