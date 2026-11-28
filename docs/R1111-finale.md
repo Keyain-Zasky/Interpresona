@@ -36,6 +36,14 @@ del gioco, l’area o la missione e allega uno screenshot quando possibile.
 4. Controllare che il pacchetto pubblicato includa la Guida aggiornata e che
    gli ZIP scaricati dal sito e da GitHub abbiano lo stesso SHA-256.
 
+Generare lo ZIP Windows con
+[`build_windows_download.py`](../release/r1111/tools/build_windows_download.py).
+Il pacchetto include istruzioni, licenza, dati di gioco e dipendenze
+necessarie per installazione e ripristino. Sorgenti di sviluppo, script di
+pubblicazione, test e note tecniche restano su GitHub. Aggiornare i nomi dei
+payload nella lista del generatore insieme ai relativi riferimenti
+nello script di installazione quando cambiano.
+
 ## Verifiche prima della promozione
 
 - La numerazione pubblica parte da `v1.0`. Usare `v1.0.1` per le
