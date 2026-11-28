@@ -5,18 +5,19 @@
 L’anteprima include menu, dialoghi, missioni e tooltip in italiano, la Guida
 alla Traduzione estesa e le immagini inglesi di tutorial e attività quando
 disponibili. Il pacchetto corrente richiede la build FFXIV
-`2026.11.03.0000.0000` e Python 3.11 o successivo.
+`2026.11.03.0000.0000`. L'installer è un singolo eseguibile con Python
+e le librerie necessarie inclusi.
 
 [Scarica dal sito](https://ffxiv.paolozzi.me/installer) ·
-[Scarica da GitHub](https://github.com/Keyain-Zasky/Interpresona/releases/tag/r1111.1)
+[Scarica da GitHub](https://github.com/Keyain-Zasky/Interpresona/releases/tag/v1.0)
 
-Chiudi gioco e launcher, estrai lo ZIP e segui il README incluso. Seleziona
-**Français** nel launcher per giocare in italiano. Puoi tornare a **English**
-lasciando installata la traduzione. Per ripristinare gli archivi originali usa
-`Ripristina.ps1` con il backup della stessa build.
+Chiudi gioco e launcher, apri l'EXE e segui la procedura guidata. L'installer
+imposta **Français** quando riconosce il launcher e conferma il risultato.
+Puoi tornare a **English** lasciando installata la traduzione. Per ripristinare
+gli archivi originali riapri l'installer e seleziona il backup della stessa build.
 
-**v1.0** è il nome pubblico della traduzione. L’archivio corrente è associato
-al tag `r1111.1` e la guida in gioco mostra `R1111`. Le correzioni successive
+**v1.0** è il nome pubblico della traduzione e compare nella guida in gioco.
+Le correzioni successive
 useranno versioni come `v1.0.1` e gli aggiornamenti di contenuto come `v1.1`.
 La webapp di sviluppo ha una numerazione propria.
 
