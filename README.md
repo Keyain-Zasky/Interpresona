@@ -1,4 +1,38 @@
-# Interpresona — FFXIV Zero-Error Translator 2.0
+# Interpresona — Traduzione italiana di Final Fantasy XIV
+
+## Anteprima pubblica v1.0 per Windows
+
+L’anteprima include menu, dialoghi, missioni e tooltip in italiano, la Guida
+alla Traduzione estesa e le immagini inglesi di tutorial e attività quando
+disponibili. Il pacchetto corrente richiede la build FFXIV
+`2026.11.03.0000.0000` e Python 3.11 o successivo.
+
+[Scarica dal sito](https://ffxiv.paolozzi.me/installer) ·
+[Scarica da GitHub](https://github.com/Keyain-Zasky/Interpresona/releases/tag/r1111.1)
+
+Chiudi gioco e launcher, estrai lo ZIP e segui il README incluso. Seleziona
+**Français** nel launcher per giocare in italiano. Puoi tornare a **English**
+lasciando installata la traduzione. Per ripristinare gli archivi originali usa
+`Ripristina.ps1` con il backup della stessa build.
+
+**v1.0** è il nome pubblico della traduzione. L’archivio corrente è associato
+al tag `r1111.1` e la guida in gioco mostra `R1111`. Le correzioni successive
+useranno versioni come `v1.0.1` e gli aggiornamenti di contenuto come `v1.1`.
+La webapp di sviluppo ha una numerazione propria.
+
+Installazione e ripristino sono stati verificati su copie isolate. La
+revisione umana dell’intero corpus è in corso. Le prove manuali in gioco
+coprono dialoghi e missioni di un personaggio di livello massimo, tutorial,
+mappe e teletrasporti. Il portale riporta l’ultimo conteggio registrato.
+[Stato e compatibilità](https://ffxiv.paolozzi.me/status) ·
+[Guida](https://ffxiv.paolozzi.me/guida) ·
+[Segnalazioni](https://ffxiv.paolozzi.me/support)
+
+Mod gratuita, indipendente e non ufficiale. Square Enix vieta gli strumenti
+di terze parti e può applicare sanzioni all’account.
+[Posizione ufficiale di Square Enix](https://na.finalfantasyxiv.com/lodestone/topics/detail/36c4d699763603fadd2e61482b0c5d56cb2e4547)
+
+## Strumenti di sviluppo
 
 Interpresona contiene due modalità complementari per lavorare sui dati testuali di Final Fantasy XIV:
 
@@ -104,5 +138,3 @@ La 2.0 è una release di consolidamento e test. `Addon` e `Lobby` sono stati ver
 ## Licenza
 
 Il progetto è distribuito con licenza MIT. Vedere [LICENSE](LICENSE).
-
-Per le note della candidata pubblica consulta [R1111](docs/R1111.md).
