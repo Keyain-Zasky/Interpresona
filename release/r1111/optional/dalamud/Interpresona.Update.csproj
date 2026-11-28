@@ -1,0 +1,9 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Author>Interpresona</Author>
+    <Name>Interpresona Update</Name>
+    <Punchline>Avvisi per le nuove versioni della traduzione italiana.</Punchline>
+    <Description>Controlla il portale Interpresona e avvisa al login.</Description>
+  </PropertyGroup>
+</Project>

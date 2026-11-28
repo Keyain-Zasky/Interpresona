@@ -302,7 +302,7 @@ def prepare_stage(stage, base_path, candidate_path):
 
 def release_inventory(candidate):
     release = json.loads(candidate.read("exd-manifest.json"))
-    if (release["version"], release["game_version"]) != ("R1111", "2026.11.03.0000.0000"):
+    if release["version"] not in ("R1111", "v1.0") or release["game_version"] != "2026.11.03.0000.0000":
         raise RuntimeError("Unexpected release or FFXIV build")
     hashes = {}
     for sheet, metadata in release["sheets"].items():
@@ -321,13 +321,14 @@ def release_inventory(candidate):
     return hashes
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--base", type=Path)
     parser.add_argument("--game-root", type=Path,
                         help="FFXIV installation directory containing game/")
     parser.add_argument("--build")
+    parser.add_argument("--originals", type=Path, help="Require the verified original archive inventory")
     parser.add_argument("--castbar-axis", action="store_true",
                         help="Use Axis for the cast timer on the verified CastBar layout")
     parser.add_argument("--level-glyph", type=Path, metavar="ZIP",
@@ -341,7 +342,7 @@ def main():
                        help="List changed EXD pages from the two manifests without accessing game archives")
     modes.add_argument("--write-delta", type=Path, metavar="ZIP",
                        help="Write a verified ZIP with only the pages changed from --base")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if (args.write_delta or args.list_changes) and args.base is None:
         parser.error("--base is required with --write-delta and --list-changes")
     if args.write_delta:
@@ -362,9 +363,10 @@ def main():
     if args.base is None:
         if not args.game_root or not args.castbar_axis or not args.level_glyph:
             parser.error("A full release requires --game-root, --castbar-axis and --level-glyph")
-        expected_sha = "64d27b478c01c7185dbf42f6767963ae12f468217641535e6b7194e8f592f928"
+        expected_sha = ("e77e78c5213c46527b1bf9cdfb82ea027c7e61aee81c4107d0874d366868faf6" if args.originals
+                        else "64d27b478c01c7185dbf42f6767963ae12f468217641535e6b7194e8f592f928")
         if digest(args.candidate) != expected_sha:
-            raise RuntimeError("R1111 release checksum mismatch")
+            raise RuntimeError("Release checksum mismatch")
     live = ((args.game_root / "game" / "sqpack" / "ffxiv") if args.game_root
             else Path(engine.settings_snapshot()["sqpack_dir"])).resolve(strict=True)
     version = live.parents[1] / "ffxivgame.ver"
@@ -389,6 +391,16 @@ def main():
         add_castbar_font = installed_hash == CASTBAR_ORIGINAL_SHA256
         if add_castbar_font:
             names.append("060000.win32.dat0")
+    originals = None
+    if args.originals:
+        manifest = json.loads(args.originals.read_text(encoding="utf-8-sig"))
+        originals = manifest["sha256"]
+        if manifest["build"] != args.build or set(names) != originals.keys():
+            raise RuntimeError("Gli archivi differiscono dalla copia originale. Ripristina il gioco prima di aggiornare.")
+        for name in names:
+            path = live / name
+            if path.is_symlink() or digest(path) != originals[name]:
+                raise RuntimeError(f"Archivio già modificato: {name}. Ripristina il gioco prima di aggiornare.")
     if args.preflight_only:
         with TemporaryDirectory(prefix="ffxiv-candidate-") as temporary:
             stage = Path(temporary)
@@ -419,6 +431,8 @@ def main():
     for name in names:
         source = live / name
         baseline_hashes[name] = digest(source)
+        if originals is not None and baseline_hashes[name] != originals[name]:
+            raise RuntimeError(f"Archivio cambiato durante la preparazione: {name}")
         shutil.copy2(source, backup / name)
         if digest(backup / name) != baseline_hashes[name]:
             raise RuntimeError(f"Unverified backup: {name}")
@@ -472,6 +486,7 @@ def main():
     history.mkdir(exist_ok=True)
     (history / f"client-inject-{stamp}.json").write_text(json.dumps(report, indent=2), encoding="utf8")
     print(json.dumps(report, indent=2), flush=True)
+    return report
 
 if __name__ == "__main__":
     main()

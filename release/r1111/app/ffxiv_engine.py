@@ -3336,7 +3336,8 @@ def game_version():
 
 
 _INJECT_BLOCKING_PROCESS_NAMES = frozenset({
-    "ffxiv_dx11.exe", "xivlauncher.exe", "xivlauncher", "xivlauncher.core.exe",
+    "ffxiv_dx11.exe", "ffxivboot.exe", "ffxivboot64.exe", "ffxivlauncher.exe",
+    "ffxivlauncher64.exe", "xivlauncher.exe", "xivlauncher", "xivlauncher.core.exe",
 })
 
 
