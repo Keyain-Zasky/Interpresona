@@ -1,24 +1,26 @@
 # Interpresona — Traduzione italiana di Final Fantasy XIV
 
-## Anteprima pubblica v1.0 per Windows
+## Anteprima pubblica v1.1 per Windows
 
 L’anteprima include menu, dialoghi, missioni e tooltip in italiano, la Guida
 alla Traduzione estesa e le immagini inglesi di tutorial e attività quando
 disponibili. Il pacchetto corrente richiede la build FFXIV
-`2026.11.03.0000.0000`. L'installer è un singolo eseguibile con Python
+`2026.11.25.0000.0000`. L'installer è un singolo eseguibile con Python
 e le librerie necessarie inclusi.
 
 [Scarica dal sito](https://ffxiv.paolozzi.me/installer) ·
-[Scarica da GitHub](https://github.com/Keyain-Zasky/Interpresona/releases/tag/v1.0)
+[Scarica da GitHub](https://github.com/Keyain-Zasky/Interpresona/releases/tag/v1.1)
 
 Chiudi gioco e launcher, apri l'EXE e segui la procedura guidata. L'installer
 imposta **Français** quando riconosce il launcher e conferma il risultato.
 Puoi tornare a **English** lasciando installata la traduzione. Per ripristinare
 gli archivi originali riapri l'installer e seleziona il backup della stessa build.
 
-**v1.0** è il nome pubblico della traduzione e compare nella guida in gioco.
+Se la verifica trova residui della mod dopo una patch, ripara il client dal launcher. Non usare backup di build precedenti. L’EXE non è firmato digitalmente. Verifica lo SHA-256 nelle note della release.
+
+**v1.1** è il nome pubblico della traduzione e compare nella guida in gioco.
 Le correzioni successive
-useranno versioni come `v1.0.1` e gli aggiornamenti di contenuto come `v1.1`.
+useranno versioni come `v1.1.1` e gli aggiornamenti di contenuto come `v1.2`.
 La webapp di sviluppo ha una numerazione propria.
 
 Installazione e ripristino sono stati verificati su copie isolate. La
